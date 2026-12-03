@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sysdoctor"
+version = "1.0.0"
+description = "One-command health check for Linux, macOS and Windows: disks, memory, DNS, internet, open ports, firewall and heavy processes."
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Jeesan Tolentinu" }]
+requires-python = ">=3.8"
+dependencies = []
+keywords = ["sysadmin", "diagnostics", "health-check", "cross-platform", "devops"]
+classifiers = [
+  "Environment :: Console",
+  "Intended Audience :: System Administrators",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: POSIX :: Linux",
+  "Operating System :: MacOS",
+  "Operating System :: Microsoft :: Windows",
+  "Programming Language :: Python :: 3",
+  "Topic :: System :: Systems Administration",
+]
+
+[project.urls]
+Homepage = "https://github.com/JEESAN2225/sysdoctor"
+Issues = "https://github.com/JEESAN2225/sysdoctor/issues"
+
+[project.scripts]
+sysdoctor = "sysdoctor.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

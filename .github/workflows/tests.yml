@@ -1,0 +1,31 @@
+name: tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+        python: ["3.8", "3.12"]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Unit tests
+        run: python -m unittest discover -s tests -v
+      - name: Run the real tool (offline so CI needs no network)
+        run: python -m sysdoctor --offline --color never
+        env:
+          PYTHONPATH: src
+        continue-on-error: true
+      - name: JSON output is valid
+        run: python -c "import json,subprocess,sys; r=subprocess.run([sys.executable,'-m','sysdoctor','--offline','--json'],capture_output=True,text=True); json.loads(r.stdout); print('json ok, exit', r.returncode)"
+        env:
+          PYTHONPATH: src
